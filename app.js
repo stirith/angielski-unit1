@@ -115,6 +115,9 @@ on Friday morning = w piątek rano
 on a weekday = w dzień powszedni`],
 ];
 
+// Listy pokazywane w sekcji „Inne” (reszta, także własne listy, jest w „Ważne”).
+const OTHER_DECKS = ['routine', 'outclass', 'personal', 'reading', 'time'];
+
 const DEFAULT_SETTINGS = {
   direction: 'pl-de',   // pl-de (PL → EN) | de-pl (EN → PL) | mix
   testType: 'choice',   // choice | type | mix
@@ -602,6 +605,11 @@ function plDate(iso) {
   return new Date(y, m - 1, d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
 }
 
+function chip(d) {
+  return `<button class="chip ${state.selected.includes(d.id) ? 'on' : ''}" data-action="toggleDeck" data-id="${esc(d.id)}">
+    <span>${esc(d.emoji || '📘')}</span>${esc(d.name)}<small>${d.words.length}</small></button>`;
+}
+
 function viewHome() {
   const sel = selectedWords();
   const hard = hardWords();
@@ -613,11 +621,10 @@ function viewHome() {
     <h1>English · Unit 1 <span aria-hidden="true">🇬🇧</span></h1>
   </header>
   ${viewToday()}
-  <h2 class="section">Wolna nauka</h2>
-  <section class="chips">
-    ${state.decks.map(d => `<button class="chip ${state.selected.includes(d.id) ? 'on' : ''}" data-action="toggleDeck" data-id="${esc(d.id)}">
-      <span>${esc(d.emoji || '📘')}</span>${esc(d.name)}<small>${d.words.length}</small></button>`).join('')}
-  </section>
+  <h2 class="section">Ważne</h2>
+  <section class="chips">${state.decks.filter(d => !OTHER_DECKS.includes(d.id)).map(chip).join('')}</section>
+  <h2 class="section">Inne</h2>
+  <section class="chips">${state.decks.filter(d => OTHER_DECKS.includes(d.id)).map(chip).join('')}</section>
   <p class="count">${sel.length ? `Wybrane słówka: <b>${sel.length}</b>` : 'Zaznacz listy, które chcesz poćwiczyć'}</p>
   <div class="big">
     <button class="big-btn cards" data-action="startCards" ${dis}>

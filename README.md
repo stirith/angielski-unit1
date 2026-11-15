@@ -4,7 +4,7 @@ PWA do nauki słówek z Unit 1 podręcznika „English Class A1+” (Classmates)
 kierunek PL→EN, EN→PL lub mieszany. Kopia aplikacji `slowka-niemiecki`, przerobiona na angielski.
 Bez serwera i bez kont, wszystko w przeglądarce (`localStorage`).
 
-- **108 słówek w 11 listach**: przedmioty, przybory, mój dzień, Out of class, jak często (always…never), do i play,
+- **108 słówek w 11 listach**, na ekranie głównym w dwóch sekcjach: **Ważne** i **Inne** (`OTHER_DECKS` w `app.js`): przedmioty, przybory, mój dzień, Out of class, jak często (always…never), do i play,
   pytania o dane, miejsca w szkole, słówka z czytanki, dni tygodnia, at/in/on (Wordlist str. 19 + str. 18, 13).
 - Przy wpisywaniu wielkie litery, apostrof i kropki nie są błędem (`whats your name`, `PE`), po polsku brak ogonków też nie.
 - Zamiast rodzajników z wersji niemieckiej jest tryb **„do czy play?”** (do niebieski, play czerwony).
@@ -16,6 +16,7 @@ Bez serwera i bez kont, wszystko w przeglądarce (`localStorage`).
 ## Materiały do druku (`druk/`)
 
 - `powtorka-unit1.pdf` – co trzeba umieć: słownictwo, Present Simple, do/play, at/in/on, przysłówki częstotliwości, pytania o dane, pisanie.
+- `mapy-mysli.pdf` – 3 mapy myśli (A4 poziomo): dni tygodnia (weekday/weekend, on/at), do czy play, jak często (always…never). Źródło: `generuj-mapy.py`.
 - `test-A.pdf`, `test-B.pdf`, `test-C.pdf` – trzy wersje sprawdzianu (60 pkt) z kluczem odpowiedzi na ostatniej stronie.
 
 PDF-y powstają z plików `.html` w tym samym folderze (Chrome headless, `--print-to-pdf`).

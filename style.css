@@ -345,3 +345,4 @@ h2.section { margin-bottom: 10px; }
 .level-easy { border-bottom: 3px solid #4caf50; }
 .level-medium { border-bottom: 3px solid #f0b429; }
 .level-hard { border-bottom: 3px solid #e5533d; }
+.chips + h2.section { margin-top: 18px; }
