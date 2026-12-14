@@ -175,7 +175,7 @@ function basic(s) {
 function loose(s, stripArticle) {
   let t = basic(s).replace(/\(.*?\)/g, ' ');
   t = t.replace(/[ąćęłńóśźżäöüß]/g, c => FOLD[c]);
-  t = t.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+  // Bez zamiany ae→a, oe→o, ue→u (to z wersji niemieckiej): po angielsku „flouer” wychodziło „flour”, a „blu” = „blue”.
   t = t.replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
   if (stripArticle) t = t.replace(ARTICLE, '');
   return t;
